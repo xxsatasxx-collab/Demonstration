@@ -1,0 +1,26 @@
+/* Variant 5 — Sunset Bold (orange + amber) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+
+:root {
+  --golden: #f59e0b; --pink-gold: #fed7aa; --cream: #fff7ed;
+  --crimson: #ea580c; --muted: #9a3412; --black: #431407; --white: #FFFFFF;
+  --gray: #ffedd5; --gray-dark: #c2410c;
+  --font: 'Montserrat', 'Inter', sans-serif; --radius: 20px;
+  --shadow: 0 6px 20px rgba(234, 88, 12, 0.2);
+  --primary-dark: #c2410c; --primary-hover: #f97316;
+  --header-end: #c2410c; --footer-bg: #431407;
+  --auth-bg-start: #ffedd5; --hero-bg-start: #fed7aa;
+  --admin-bg: #fffbeb; --admin-head-start: #431407; --admin-head-end: #9a3412;
+  --slider-btn: rgba(234, 88, 12, 0.85); --focus-ring: rgba(245, 158, 11, 0.3);
+  --nav-hover: #d97706; --accent-end: #d97706;
+  --theme-name: 'Sunset Bold';
+}
+
+h1, .auth-title, .hero h1 { font-weight: 800 !important; letter-spacing: -0.5px; }
+.btn-primary {
+  text-transform: uppercase; letter-spacing: 1px;
+  background: linear-gradient(90deg, #ea580c, #f59e0b, #ef4444) !important;
+  border: none !important;
+}
+.hero-cta { background: linear-gradient(90deg, #f97316, #fb923c) !important; }
+.main-page.layout-v5 { background: linear-gradient(180deg, #fff7ed, #ffedd5); }

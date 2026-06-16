@@ -1,0 +1,3 @@
+/* V1 — официальная таблица */
+.admin-v1 .admin-header { border-bottom: 3px solid var(--crimson); }
+.admin-v1 .admin-table th { background: var(--admin-head-start); color: #fff; }

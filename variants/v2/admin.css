@@ -1,0 +1,23 @@
+/* V2 — корпоративные карточки + боковая панель */
+.admin-v2 { background: #e0f2fe; min-height: 100vh; }
+.admin-v2-top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 24px; background: linear-gradient(90deg, #0c4a6e, #0284c7); color: #fff;
+}
+.admin-v2-top h1 { font-size: 18px; margin: 0; color: #fff; }
+.admin-v2-top > div { display: flex; align-items: center; gap: 12px; }
+.admin-v2-body { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+.admin-v2-side {
+  background: #fff; border-radius: 4px; padding: 16px; box-shadow: 0 2px 8px rgba(2,132,199,0.15);
+}
+.admin-v2-side select { width: 100%; margin: 8px 0 16px; padding: 8px; }
+.admin-v2-metrics div { font-size: 13px; margin-bottom: 8px; color: #64748b; }
+.admin-v2-metrics span { font-size: 22px; font-weight: 700; color: #0284c7; display: block; }
+.admin-v2-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.corp-card {
+  background: #fff; border-left: 4px solid #0284c7; border-radius: 4px;
+  padding: 14px; box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+}
+.corp-card-head { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.corp-meta { font-size: 12px; color: #64748b; margin: 6px 0 10px; }
+.corp-card .status-select { width: 100%; }

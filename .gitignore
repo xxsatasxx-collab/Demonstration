@@ -1,0 +1,20 @@
+node_modules/
+**/node_modules/
+dist/
+**/.env
+.env
+*.log
+*.msi
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+VARIANT.txt
+.build-temp/
+demka/**/node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Uncomment to commit zips to git:
+# !downloads/*.zip
+downloads/

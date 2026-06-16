@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Материалы команды</title>
+  <script>
+    (function () {
+      var key = 'portal_ok';
+      var nav = performance.getEntriesByType('navigation')[0];
+      var isReload = nav && nav.type === 'reload';
+      if (isReload || !sessionStorage.getItem(key)) {
+        sessionStorage.removeItem(key);
+        location.replace('/');
+      }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: #0f172a;
+      color: #f1f5f9;
+      padding: 32px 20px 48px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .top-link {
+      display: inline-block;
+      font-size: 12px;
+      color: #64748b;
+      text-decoration: none;
+      margin-bottom: 20px;
+    }
+    .top-link:hover { color: #94a3b8; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      cursor: default;
+      user-select: none;
+    }
+    .lead { font-size: 14px; color: #94a3b8; line-height: 1.6; margin-bottom: 28px; }
+    h2 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748b;
+      margin: 28px 0 12px;
+    }
+    .cmd-block {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .cmd-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #172033;
+      border-bottom: 1px solid #334155;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .cmd-head strong { color: #e2e8f0; font-weight: 600; }
+    pre {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      padding: 12px 14px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: #cbd5e1;
+    }
+    .copy-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      background: #334155;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #475569; }
+    .copy-btn.ok { border-color: #22c55e; color: #86efac; }
+    .buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .btn {
+      display: flex; align-items: center; gap: 14px;
+      width: 100%; padding: 14px 18px; border: none; border-radius: 12px;
+      cursor: pointer; text-decoration: none; text-align: left; color: #fff;
+      transition: transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-num { font-size: 20px; font-weight: 700; min-width: 28px; }
+    .btn-title { font-size: 14px; font-weight: 600; display: block; }
+    .btn-sub { font-size: 11px; opacity: 0.85; }
+    .btn-icon { font-size: 18px; margin-left: auto; }
+    .btn-v1 { background: linear-gradient(135deg, #dc143c, #8b0000); }
+    .btn-v2 { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .btn-v3 { background: linear-gradient(135deg, #15803d, #166534); }
+    .btn-v4 { background: linear-gradient(135deg, #6366f1, #4338ca); }
+    .btn-v5 { background: linear-gradient(135deg, #ea580c, #c2410c); }
+    .btn-v6 { background: linear-gradient(135deg, #b8860b, #8b4513); border: 1px solid rgba(255,215,0,0.25); }
+    .sep {
+      margin: 28px 0 16px; padding-top: 20px; border-top: 1px dashed #334155;
+      font-size: 12px; color: #94a3b8; text-align: center;
+    }
+    .note {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.6;
+      padding-top: 16px;
+      border-top: 1px solid #1e293b;
+    }
+    .hint a { color: #93c5fd; }
+    .guide-link {
+      display: block; margin-bottom: 24px; padding: 14px 16px;
+      background: rgba(37, 99, 235, 0.12); border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 10px; color: #bfdbfe; text-decoration: none; font-size: 14px;
+    }
+    .guide-link:hover { background: rgba(37, 99, 235, 0.2); }
+    .guide-link strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">Команда · PowerShell · пароль БД 12345</div>
+    <h1 id="egg-back">Скачивание проектов</h1>
+    <p class="lead">
+      Конференции.РФ (варианты 1–5) и отдельный demka (вариант 6).
+      Скачай кнопкой или через <strong>wget</strong> — подробный гайд ниже.
+    </p>
+
+    <a class="guide-link" href="/wget.html">
+      <strong>📖 Полный гайд по wget</strong> — установка, команды, ошибки, запуск проекта (пошагово)
+    </a>
+
+    <h2>1. Портал (exam-main)</h2>
+    <p class="hint">Из папки <code>exam-main</code>. Не закрывай окно, пока качаешь zip.</p>
+    <div class="cmd-block">
+      <div class="cmd-head"><strong>Запуск</strong><button class="copy-btn" type="button" data-copy="cd exam-main&#10;npm start">Копировать</button></div>
+      <pre>cd exam-main
+npm start</pre>
+    </div>
+    <p class="hint">Портал: <a href="http://127.0.0.1:8080/portal.html">127.0.0.1:8080/portal.html</a> · гайд wget: <a href="/wget.html">wget.html</a></p>
+
+    <h2>2. Быстро: wget</h2>
+    <p class="hint">Портал запущен → в другом PowerShell на Рабочем столе:</p>
+    <div class="cmd-block">
+      <div class="cmd-head"><strong>Шаблон</strong><button class="copy-btn" type="button" data-copy="cd $env:USERPROFILE\Desktop&#10;wget http://127.0.0.1:8080/downloads/variant-1.zip -O konferencii-v1.zip">Копировать</button></div>
+      <pre>cd $env:USERPROFILE\Desktop
+wget http://127.0.0.1:8080/downloads/variant-N.zip -O имя.zip</pre>
+    </div>
+    <p class="hint">Установка wget и все команды — в <a href="/wget.html">полном гайде</a>.</p>
+
+    <h2>3. Команды по вариантам</h2>
+
+    <div class="cmd-block">
+      <div class="cmd-head"><strong>Вариант 1 · Ruby Classic</strong><button class="copy-btn" type="button">Копировать</button></div>
+      <pre>wget http://127.0.0.1:8080/downloads/variant-1.zip -O konferencii-v1.zip</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-head"><strong>Вариант 2 · Ocean Corporate</strong><button class="copy-btn" type="button">Копировать</button></div>
+      <pre>wget http://127.0.0.1:8080/downloads/variant-2.zip -O konferencii-v2.zip</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-head"><strong>Вариант 3 · Forest Eco</strong><button class="copy-btn" type="button">Копировать</button></div>
+      <pre>wget http://127.0.0.1:8080/downloads/variant-3.zip -O konferencii-v3.zip</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-head"><strong>Вариант 4 · Midnight Dark</strong><button class="copy-btn" type="button">Копировать</button></div>
+      <pre>wget http://127.0.0.1:8080/downloads/variant-4.zip -O konferencii-v4.zip</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-head"><strong>Вариант 5 · Sunset Kanban</strong><button class="copy-btn" type="button">Копировать</button></div>
+      <pre>wget http://127.0.0.1:8080/downloads/variant-5.zip -O konferencii-v5.zip</pre>
+    </div>
+
+    <p class="sep">Отдельный проект — не Конференции.РФ</p>
+
+    <div class="cmd-block">
+      <div class="cmd-head"><strong>Вариант 6 · Банкетам.Нет (demka)</strong><button class="copy-btn" type="button">Копировать</button></div>
+      <pre>wget http://127.0.0.1:8080/downloads/variant-6.zip -O demka.zip</pre>
+    </div>
+
+    <h2>4. Распаковать и запустить</h2>
+    <div class="cmd-block">
+      <div class="cmd-head"><strong>PowerShell</strong><button class="copy-btn" type="button" data-copy="Expand-Archive -Path konferencii-v1.zip -DestinationPath . -Force&#10;cd konferencii-variant-1&#10;npm run install:all&#10;Copy-Item backend\.env.example backend\.env&#10;npm start">Копировать</button></div>
+      <pre>Expand-Archive -Path konferencii-v1.zip -DestinationPath . -Force
+cd konferencii-variant-1
+npm run install:all
+Copy-Item backend\.env.example backend\.env
+npm start</pre>
+    </div>
+    <p class="hint">Для вариантов 2–5 замени имя zip и папку <code>konferencii-variant-N</code>. Вариант 6 — папка <code>demka</code>, проект <strong>Банкетам.Нет</strong>.</p>
+
+    <h2>5. Или скачать кнопкой</h2>
+    <div class="buttons">
+      <a class="btn btn-v1" href="downloads/variant-1.zip" download="konferencii-v1.zip">
+        <span class="btn-num">1</span>
+        <span><span class="btn-title">Ruby Classic</span><span class="btn-sub">variant-1.zip</span></span>
+        <span class="btn-icon">↓</span>
+      </a>
+      <a class="btn btn-v2" href="downloads/variant-2.zip" download="konferencii-v2.zip">
+        <span class="btn-num">2</span>
+        <span><span class="btn-title">Ocean Corporate</span><span class="btn-sub">variant-2.zip</span></span>
+        <span class="btn-icon">↓</span>
+      </a>
+      <a class="btn btn-v3" href="downloads/variant-3.zip" download="konferencii-v3.zip">
+        <span class="btn-num">3</span>
+        <span><span class="btn-title">Forest Eco</span><span class="btn-sub">variant-3.zip</span></span>
+        <span class="btn-icon">↓</span>
+      </a>
+      <a class="btn btn-v4" href="downloads/variant-4.zip" download="konferencii-v4.zip">
+        <span class="btn-num">4</span>
+        <span><span class="btn-title">Midnight Dark</span><span class="btn-sub">variant-4.zip</span></span>
+        <span class="btn-icon">↓</span>
+      </a>
+      <a class="btn btn-v5" href="downloads/variant-5.zip" download="konferencii-v5.zip">
+        <span class="btn-num">5</span>
+        <span><span class="btn-title">Sunset Kanban</span><span class="btn-sub">variant-5.zip · Конференции.РФ</span></span>
+        <span class="btn-icon">↓</span>
+      </a>
+    </div>
+
+    <p class="sep">Вариант 6 — отдельный проект (Банкетам.Нет)</p>
+    <div class="buttons">
+      <a class="btn btn-v6" href="downloads/variant-6.zip" download="demka.zip">
+        <span class="btn-num">6</span>
+        <span><span class="btn-title">Банкетам.Нет · demka</span><span class="btn-sub">variant-6.zip · не связан с 1–5</span></span>
+        <span class="btn-icon">↓</span>
+      </a>
+    </div>
+
+    <p class="note">
+      Админ: <strong>Admin26</strong> / <strong>Demo20</strong> · PostgreSQL: <strong>postgres</strong> / <strong>12345</strong> · база <strong>exam</strong><br>
+      Остановка: Ctrl+C
+    </p>
+  </div>
+  <script>
+    (function () {
+      var n = 0;
+      var t;
+      var el = document.getElementById('egg-back');
+      if (!el) return;
+      el.addEventListener('click', function () {
+        n++;
+        clearTimeout(t);
+        t = setTimeout(function () { n = 0; }, 1400);
+        if (n >= 5) {
+          sessionStorage.removeItem('portal_ok');
+          window.location.href = '/';
+        }
+      });
+    })();
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        let text = btn.getAttribute('data-copy');
+        if (!text) {
+          const pre = btn.closest('.cmd-block')?.querySelector('pre');
+          text = pre ? pre.textContent.trim() : '';
+        } else {
+          text = text.replace(/&#10;/g, '\n');
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.classList.add('ok');
+          btn.textContent = 'Скопировано';
+          setTimeout(() => {
+            btn.classList.remove('ok');
+            btn.textContent = 'Копировать';
+          }, 1500);
+        } catch {
+          btn.textContent = 'Не удалось';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "banquet-demka",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend && npm install",
+    "start": "concurrently -k -n backend,frontend -c red,cyan \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "dev": "npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

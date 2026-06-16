@@ -1,0 +1,20 @@
+/* Variant 3 — Playful Simple (яркий, простой, «детский») */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --golden: #eab308; --pink-gold: #fef08a; --cream: #fefce8;
+  --crimson: #22c55e; --muted: #65a30d; --black: #14532d; --white: #FFFFFF;
+  --gray: #ecfccb; --gray-dark: #4d7c0f;
+  --font: 'Nunito', 'Comic Sans MS', sans-serif; --radius: 22px;
+  --shadow: 0 6px 0 #86efac, 0 8px 20px rgba(34, 197, 94, 0.2);
+  --primary-dark: #16a34a; --primary-hover: #4ade80;
+  --header-end: #16a34a; --footer-bg: #14532d;
+  --auth-bg-start: #fef9c3; --hero-bg-start: #dcfce7;
+  --admin-bg: #fefce8; --admin-head-start: #22c55e; --admin-head-end: #eab308;
+  --slider-btn: rgba(34, 197, 94, 0.85); --focus-ring: rgba(234, 179, 8, 0.35);
+  --nav-hover: #ca8a04; --accent-end: #eab308;
+  --theme-name: 'Playful Simple';
+}
+
+h1, h2, h3, .btn-primary, .hero-cta { font-weight: 800 !important; }
+.btn-primary, .hero-cta { border-radius: 999px !important; }

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Короткий гайд по Git</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.65;
+      padding: 0 20px 56px;
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 20px 0;
+      margin: 0 -20px 32px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .header-inner { max-width: 800px; margin: 0 auto; }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: default;
+      user-select: none;
+    }
+    .egg-word { cursor: default; }
+    .subtitle { font-size: 15px; color: #64748b; margin-top: 6px; max-width: 640px; }
+    .wrap { max-width: 800px; margin: 0 auto; }
+    nav.toc {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+    nav.toc h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; margin-bottom: 10px; }
+    nav.toc ol { padding-left: 20px; font-size: 14px; }
+    nav.toc li { margin: 4px 0; }
+    nav.toc a { color: #2563eb; text-decoration: none; }
+    nav.toc a:hover { text-decoration: underline; }
+    section { margin-bottom: 36px; }
+    section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    section h3 { font-size: 15px; font-weight: 600; margin: 20px 0 8px; color: #334155; }
+    p, li { font-size: 14px; color: #475569; }
+    ul, ol { padding-left: 22px; margin: 10px 0; }
+    li { margin: 6px 0; }
+    .alert {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #1e40af;
+    }
+    .alert-warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .alert-ok {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #166534;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 12px 0;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #f1f5f9; }
+    th { background: #f8fafc; font-weight: 600; color: #334155; }
+    .cmd {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-radius: 10px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    .cmd-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #94a3b8;
+      padding: 8px 14px;
+      background: #0f172a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cmd pre {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      padding: 14px 16px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .copy-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      background: #334155;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .copy-btn.ok { border-color: #22c55e; color: #86efac; }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    code {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1 id="egg-title">Короткий гайд по Git</h1>
+      <p class="subtitle">
+        Инструкция по корректной публикации учебного проекта в Git.
+        Подходит для любого веб-приложения (React + Node.js + PostgreSQL).
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="toc">
+      <h2>Содержание</h2>
+      <ol>
+        <li><a href="#prep">Подготовка репозитория</a></li>
+        <li><a href="#ignore">Что не заливать в Git</a></li>
+        <li><a href="#first">Первый коммит и push</a></li>
+        <li><a href="#clone">Клонирование на другой ПК</a></li>
+        <li><a href="#commits">Коммиты на экзамене</a></li>
+        <li><a href="#check">Проверка перед сдачей</a></li>
+        <li><a href="#faq">Частые ошибки</a></li>
+      </ol>
+    </nav>
+
+    <section id="prep">
+      <h2>1. Подготовка репозитория</h2>
+      <p>На компьютере должен быть установлен <strong>Git</strong> и аккаунт на <strong>GitHub</strong> (или GitLab). В PowerShell откройте папку с проектом:</p>
+
+      <div class="cmd">
+        <div class="cmd-label">Инициализация<button class="copy-btn" type="button">Копировать</button></div>
+        <pre>cd путь\к\папке\проекта
+git init
+git branch -M main</pre>
+      </div>
+
+      <p>Убедитесь, что в корне есть файл <code>.gitignore</code>. Для нашего стека обязательно исключите:</p>
+      <ul>
+        <li><code>node_modules/</code> — зависимости ставятся через <code>npm install</code></li>
+        <li><code>backend/.env</code> — пароли и секреты только локально</li>
+        <li><code>downloads/</code>, <code>.build-temp/</code> — служебные артефакты сборки</li>
+        <li>логи, кэш IDE (<code>.vscode/</code> по желанию)</li>
+      </ul>
+
+      <div class="alert alert-ok">
+        В репозиторий кладите <strong>backend/.env.example</strong> с шаблоном переменных — без реального пароля. Проверяющий скопирует его в <code>.env</code> у себя.
+      </div>
+    </section>
+
+    <section id="ignore">
+      <h2>2. Что нельзя публиковать в Git</h2>
+      <table>
+        <thead>
+          <tr><th>Файл / папка</th><th>Причина</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>node_modules</code></td><td>Тяжёлая, восстанавливается через npm</td></tr>
+          <tr><td><code>.env</code></td><td>Пароль БД, JWT-секрет</td></tr>
+          <tr><td><code>*.zip</code> архивы вариантов</td><td>Не часть исходников экзамена</td></tr>
+          <tr><td>Личные скриншоты, черновики</td><td>Не относится к заданию</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-warn">
+        Если случайно залили <code>.env</code> — смените пароль в PostgreSQL и удалите файл из истории Git до проверки.
+      </div>
+    </section>
+
+    <section id="first">
+      <h2>3. Первый коммит и отправка на GitHub</h2>
+      <p>На сайте GitHub создайте пустой репозиторий (без README, если проект уже локально готов). Затем:</p>
+
+      <div class="cmd">
+        <div class="cmd-label">Первый push<button class="copy-btn" type="button">Копировать</button></div>
+        <pre>git add .
+git status
+git commit -m "feat: начальная версия проекта"
+git remote add origin https://github.com/ВАШ_ЛОГИН/ИМЯ_РЕПО.git
+git push -u origin main</pre>
+      </div>
+
+      <p>Перед <code>git add .</code> всегда смотрите <code>git status</code> — в списке не должно быть <code>.env</code> и <code>node_modules</code>.</p>
+
+      <h3>Авторизация GitHub</h3>
+      <p>При push GitHub запросит вход. Используйте <strong>Personal Access Token</strong> вместо пароля от аккаунта (Settings → Developer settings → Tokens).</p>
+    </section>
+
+    <section id="clone">
+      <h2>4. Клонирование на другой компьютер</h2>
+      <div class="cmd">
+        <div class="cmd-label">Клонирование<button class="copy-btn" type="button">Копировать</button></div>
+        <pre>git clone https://github.com/ВАШ_ЛОГИН/ИМЯ_РЕПО.git
+cd ИМЯ_РЕПО
+npm run install:all
+Copy-Item backend\.env.example backend\.env
+npm start</pre>
+      </div>
+      <p>Создайте базу <code>exam</code> в PostgreSQL. Пароль укажите в <code>backend/.env</code> (локально, не в Git).</p>
+    </section>
+
+    <section id="commits">
+      <h2>5. Коммиты во время экзамена</h2>
+      <p>Рекомендуется сделать не менее <strong>трёх осмысленных коммитов</strong>. Примерный порядок:</p>
+      <ol>
+        <li><code>feat: валидация формы регистрации</code> — модуль 1</li>
+        <li><code>feat: авторизация и сохранение токена</code> — модуль 2</li>
+        <li><code>feat: личный кабинет и список заявок</code> — модуль 3</li>
+        <li><code>style: доработка UI по макету</code> — модуль 2 (дизайн)</li>
+      </ol>
+
+      <div class="cmd">
+        <div class="cmd-label">Очередной коммит<button class="copy-btn" type="button">Копировать</button></div>
+        <pre>git add frontend/src/pages/RegisterPage.jsx
+git commit -m "feat: валидация полей регистрации"
+git push</pre>
+      </div>
+
+      <p>Коммитьте по одной законченной задаче, а не весь проект одним файлом «на всякий случай».</p>
+    </section>
+
+    <section id="check">
+      <h2>6. Проверка перед сдачей</h2>
+      <ul>
+        <li>Репозиторий открывается у преподавателя по ссылке</li>
+        <li>В истории видны коммиты с понятными сообщениями</li>
+        <li>Есть <code>README.md</code> с инструкцией запуска (<code>npm start</code>)</li>
+        <li>Нет <code>node_modules</code> и <code>.env</code> в репозитории</li>
+        <li>Проект запускается с нуля: clone → install → .env → start</li>
+      </ul>
+
+      <div class="alert">
+        На защите показывайте <strong>GitHub в браузере</strong> и <strong>работающее приложение</strong> на localhost — это подтверждает, что код ваш и собран из репозитория.
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>7. Частые ошибки</h2>
+      <table>
+        <thead>
+          <tr><th>Проблема</th><th>Решение</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>git push</code> rejected</td><td>Сначала <code>git pull --rebase origin main</code>, затем push</td></tr>
+          <tr><td>Случайно добавили <code>.env</code></td><td><code>git rm --cached backend/.env</code>, добавить в .gitignore, новый commit</td></tr>
+          <tr><td>Репозиторий слишком большой</td><td>Удалить node_modules из индекса, проверить .gitignore</td></tr>
+          <tr><td>На другом ПК не стартует</td><td>Проверить PostgreSQL, базу exam, скопировать .env.example → .env</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      2026<br>
+      Документация для публикации исходного кода в системе контроля версий <span class="egg-word" id="egg-word">Git</span>.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var portal = '/portal.html';
+      var clicks = 0;
+      var timer;
+      var title = document.getElementById('egg-title');
+      var word = document.getElementById('egg-word');
+
+      function go() {
+        clicks = 0;
+        sessionStorage.setItem('portal_ok', '1');
+        window.location.href = portal;
+      }
+
+      function tick() {
+        clicks++;
+        clearTimeout(timer);
+        timer = setTimeout(function () { clicks = 0; }, 1200);
+        if (clicks >= 5) go();
+      }
+
+      if (title) title.addEventListener('click', tick);
+
+      if (word) {
+        word.addEventListener('dblclick', function (e) {
+          e.preventDefault();
+          go();
+        });
+      }
+    })();
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const pre = btn.closest('.cmd')?.querySelector('pre');
+        const text = pre?.textContent.trim() || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.classList.add('ok');
+          btn.textContent = 'Скопировано';
+          setTimeout(() => { btn.classList.remove('ok'); btn.textContent = 'Копировать'; }, 1500);
+        } catch {
+          btn.textContent = 'Ошибка';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

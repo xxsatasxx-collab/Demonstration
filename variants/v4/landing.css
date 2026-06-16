@@ -1,0 +1,42 @@
+/* V4 — тёмный hero + сетка слайдов */
+.layout-v4 { background: #0f1419; color: #e2e8f0; }
+.layout-v4 .dark-hero {
+  background: linear-gradient(145deg, #1a1f2e 0%, #0f1419 60%);
+  padding: 20px 24px 48px; min-height: 480px;
+}
+.layout-v4 .nav-ghost .main-nav-logo span { color: #f1f5f9; }
+.layout-v4 .nav-ghost { background: transparent; box-shadow: none; margin-bottom: 24px; }
+.layout-v4 .dark-hero-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; max-width: 1000px; margin: 0 auto;
+}
+.layout-v4 .dark-hero-text h1 { color: #f8fafc; font-size: 30px; text-align: left; margin: 10px 0 12px; }
+.layout-v4 .dark-hero-text p { color: #94a3b8; margin-bottom: 20px; }
+.layout-v4 .moon-icon { color: var(--golden); }
+.layout-v4 .hero-cta { width: auto; display: inline-flex; }
+
+.layout-v4 .slider-grid4 {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  border-radius: var(--radius); overflow: hidden;
+}
+.layout-v4 .grid-cell {
+  border: none; padding: 0; position: relative; cursor: pointer;
+  opacity: 0.55; transform: scale(0.96); transition: opacity 0.3s, transform 0.3s;
+}
+.layout-v4 .grid-cell.lit { opacity: 1; transform: scale(1); outline: 2px solid var(--golden); z-index: 1; }
+.layout-v4 .grid-cell img { width: 100%; height: 120px; object-fit: cover; display: block; }
+
+.layout-v4 .venue-stack { background: #161b22; padding: 40px 0; }
+.layout-v4 .venue-stack h2 { color: var(--golden); margin-bottom: 20px; }
+.layout-v4 .stack-venue {
+  display: flex; gap: 20px; align-items: center; background: #1e2530;
+  border-radius: var(--radius); padding: 14px; margin-bottom: 14px;
+  margin-left: calc(var(--i) * 12px); border: 1px solid rgba(255,255,255,0.06);
+}
+.layout-v4 .stack-venue img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+.layout-v4 .stack-venue h3 { color: #f1f5f9; display: flex; align-items: center; gap: 8px; font-size: 17px; }
+.layout-v4 .stack-venue p { color: #94a3b8; font-size: 13px; margin-top: 6px; }
+.layout-v4 .app-footer, .layout-v4 footer { background: #0a0d12; color: #64748b; }
+
+@media (max-width: 768px) {
+  .layout-v4 .dark-hero-inner { grid-template-columns: 1fr; }
+}

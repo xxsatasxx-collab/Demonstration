@@ -1,0 +1,17 @@
+/* Variant 1 — Ruby Classic (crimson + gold) */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap');
+
+:root {
+  --golden: #DAA520; --pink-gold: #FFDAB9; --cream: #FFFDD0;
+  --crimson: #DC143C; --muted: #6b5a3e; --black: #1a1a1a; --white: #FFFFFF;
+  --gray: #f0f0f0; --gray-dark: #888;
+  --font: 'Oswald', 'Inter', sans-serif; --radius: 10px;
+  --shadow: 0 2px 12px rgba(220, 20, 60, 0.15);
+  --primary-dark: #8b0000; --primary-hover: #b01030;
+  --header-end: #8b0000; --footer-bg: #1a0a00;
+  --auth-bg-start: #fff5d6; --hero-bg-start: #ffe4b0;
+  --admin-bg: #f8f8f8; --admin-head-start: #1a0a00; --admin-head-end: #3d1a00;
+  --slider-btn: rgba(220, 20, 60, 0.75); --focus-ring: rgba(218, 165, 32, 0.2);
+  --nav-hover: #c8960f; --accent-end: #c8960f;
+  --theme-name: 'Ruby Classic';
+}

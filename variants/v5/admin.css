@@ -1,0 +1,37 @@
+/* V5 — градиент + kanban */
+.admin-v5 { min-height: 100vh; background: linear-gradient(160deg, #fff7ed 0%, #ffedd5 40%, #fed7aa 100%); }
+.admin-v5-hero {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 28px;
+  background: linear-gradient(90deg, #ea580c, #f59e0b, #ef4444);
+  color: #fff;
+}
+.admin-v5-hero h1 { color: #fff; font-size: 22px; display: flex; align-items: center; gap: 10px; margin: 0; }
+.admin-v5-hero .btn-logout { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; }
+.admin-v5-board {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  padding: 20px; max-width: 1200px; margin: 0 auto;
+}
+.kanban-col {
+  background: rgba(255,255,255,0.85); border-radius: 20px; padding: 14px;
+  min-height: 200px; box-shadow: 0 8px 24px rgba(234,88,12,0.15);
+}
+.kanban-col h3 {
+  font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;
+  color: #c2410c; margin-bottom: 12px; display: flex; justify-content: space-between;
+}
+.kanban-col h3 span {
+  background: linear-gradient(135deg, #f97316, #ea580c); color: #fff;
+  padding: 2px 8px; border-radius: 999px; font-size: 12px;
+}
+.kanban-card {
+  background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 10px;
+  border: 2px solid #ffedd5; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.kanban-card p { font-size: 13px; margin: 6px 0; color: #9a3412; }
+.kanban-card small { font-size: 11px; color: #c2410c; }
+.kanban-card .status-select { width: 100%; margin-top: 8px; font-size: 11px; }
+
+@media (max-width: 900px) {
+  .admin-v5-board { grid-template-columns: 1fr; }
+}

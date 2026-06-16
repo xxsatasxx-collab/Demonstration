@@ -1,0 +1,4 @@
+/* V1 — классика: центр + сетка */
+.layout-v1 .hero-center { text-align: center; padding: 40px 24px 48px; }
+.layout-v1 .hero-slider { max-width: 620px; margin: 0 auto 24px; }
+.layout-v1 .section-muted { background: var(--white); }

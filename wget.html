@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гайд — как скачать проект через wget</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.65; padding: 0 20px 56px; }
+    header {
+      background: #fff; border-bottom: 1px solid #e2e8f0;
+      padding: 20px 0; margin: 0 -20px 28px; padding-left: 20px; padding-right: 20px;
+    }
+    .header-inner { max-width: 720px; margin: 0 auto; }
+    .back { font-size: 13px; color: #64748b; text-decoration: none; }
+    .back:hover { color: #2563eb; }
+    h1 { font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 10px; }
+    .subtitle { font-size: 15px; color: #64748b; margin-top: 6px; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .step {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 20px; margin-bottom: 16px;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #2563eb; color: #fff; font-size: 13px; font-weight: 700; margin-bottom: 10px;
+    }
+    .step h2 { font-size: 17px; font-weight: 600; color: #0f172a; margin-bottom: 8px; }
+    .step p { font-size: 14px; color: #475569; margin-bottom: 10px; }
+    .cmd {
+      background: #1e293b; color: #e2e8f0; border-radius: 10px; overflow: hidden; margin: 10px 0;
+    }
+    .cmd-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 12px; background: #0f172a; font-size: 11px; color: #94a3b8; font-weight: 600;
+    }
+    .cmd pre {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 12px; line-height: 1.6; padding: 12px 14px; white-space: pre-wrap; word-break: break-all;
+    }
+    .copy-btn {
+      font-family: inherit; font-size: 11px; font-weight: 600; padding: 4px 10px;
+      border: 1px solid #475569; border-radius: 6px; background: #334155; color: #e2e8f0; cursor: pointer;
+    }
+    .copy-btn.ok { border-color: #22c55e; color: #86efac; }
+    .tip {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+      padding: 12px 14px; font-size: 13px; color: #1e40af; margin-top: 10px;
+    }
+    .warn {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+      padding: 12px 14px; font-size: 13px; color: #92400e; margin-top: 10px;
+    }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px;
+      border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;
+    }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #f1f5f9; }
+    th { background: #f8fafc; font-weight: 600; }
+    code {
+      font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px;
+      background: #f1f5f9; padding: 2px 6px; border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="back" href="/portal.html">← Назад к порталу</a>
+      <h1>Как скачать проект через wget</h1>
+      <p class="subtitle">Пошагово для Windows · PowerShell · без лишних терминов</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <h2>Что такое wget</h2>
+      <p>
+        <strong>wget</strong> — программа, которая скачивает файл по ссылке прямо в PowerShell.
+        Вместо браузера ты пишешь одну команду — и zip сохраняется в текущую папку.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <h2>Установить wget (один раз)</h2>
+      <p>Открой <strong>PowerShell</strong> (не cmd) и вставь:</p>
+      <div class="cmd">
+        <div class="cmd-head">Установка<button class="copy-btn" type="button">Копировать</button></div>
+        <pre>winget install --id JernejSimoncic.Wget -e --accept-source-agreements --accept-package-agreements</pre>
+      </div>
+      <p>Дождись «Successfully installed». Закрой PowerShell и открой заново.</p>
+      <p>Проверка — должна показать версию, а не ошибку:</p>
+      <div class="cmd">
+        <div class="cmd-head">Проверка<button class="copy-btn" type="button">Копировать</button></div>
+        <pre>wget --version</pre>
+      </div>
+      <div class="warn">
+        Если <code>wget</code> не найден — перезагрузи компьютер или используй способ из шага 6 (PowerShell без wget).
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <h2>Запустить портал на своём ПК</h2>
+      <p>Сначала на компьютере, где лежит <code>exam-main</code>, должен работать сервер на порту <strong>8080</strong>. Иначе wget не найдёт файлы.</p>
+      <div class="cmd">
+        <div class="cmd-head">Портал<button class="copy-btn" type="button">Копировать</button></div>
+        <pre>cd путь\к\exam-main
+npm start</pre>
+      </div>
+      <p>В браузере открой <a href="http://127.0.0.1:8080/portal.html">http://127.0.0.1:8080/portal.html</a> — если страница открылась, можно скачивать.</p>
+      <div class="tip">Окно с <code>npm start</code> не закрывай — пока оно работает, ссылки wget живые.</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <h2>Скачать нужный вариант</h2>
+      <p>Открой <strong>новое</strong> окно PowerShell. Перейди в папку, куда положить zip (например Рабочий стол):</p>
+      <div class="cmd">
+        <div class="cmd-head">Папка для скачивания<button class="copy-btn" type="button">Копировать</button></div>
+        <pre>cd $env:USERPROFILE\Desktop</pre>
+      </div>
+      <p>Команда wget состоит из трёх частей:</p>
+      <ul style="padding-left: 20px; font-size: 14px; color: #475569; margin: 8px 0;">
+        <li><code>wget</code> — скачать</li>
+        <li>ссылка <code>http://127.0.0.1:8080/downloads/...</code> — откуда</li>
+        <li><code>-O имя.zip</code> — как назвать файл на диске</li>
+      </ul>
+
+      <table>
+        <thead><tr><th>Вариант</th><th>Команда</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>wget http://127.0.0.1:8080/downloads/variant-1.zip -O konferencii-v1.zip</code></td></tr>
+          <tr><td>2</td><td><code>wget http://127.0.0.1:8080/downloads/variant-2.zip -O konferencii-v2.zip</code></td></tr>
+          <tr><td>3</td><td><code>wget http://127.0.0.1:8080/downloads/variant-3.zip -O konferencii-v3.zip</code></td></tr>
+          <tr><td>4</td><td><code>wget http://127.0.0.1:8080/downloads/variant-4.zip -O konferencii-v4.zip</code></td></tr>
+          <tr><td>5</td><td><code>wget http://127.0.0.1:8080/downloads/variant-5.zip -O konferencii-v5.zip</code></td></tr>
+          <tr><td>6 (demka)</td><td><code>wget http://127.0.0.1:8080/downloads/variant-6.zip -O demka.zip</code></td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top: 12px;">Пример для варианта 1:</p>
+      <div class="cmd">
+        <div class="cmd-head">Вариант 1<button class="copy-btn" type="button">Копировать</button></div>
+        <pre>wget http://127.0.0.1:8080/downloads/variant-1.zip -O konferencii-v1.zip</pre>
+      </div>
+      <p>Успех — в папке появился файл <code>konferencii-v1.zip</code> нужного размера (~1.8 MB).</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <h2>Распаковать и запустить проект</h2>
+      <div class="cmd">
+        <div class="cmd-head">Варианты 1–5<button class="copy-btn" type="button">Копировать</button></div>
+        <pre>Expand-Archive -Path konferencii-v1.zip -DestinationPath . -Force
+cd konferencii-variant-1
+npm run install:all
+Copy-Item backend\.env.example backend\.env
+npm start</pre>
+      </div>
+      <p>Для варианта 6 после распаковки папка называется <code>demka</code>, внутри проект Банкетам.Нет.</p>
+      <div class="cmd">
+        <div class="cmd-head">Вариант 6<button class="copy-btn" type="button">Копировать</button></div>
+        <pre>Expand-Archive -Path demka.zip -DestinationPath . -Force
+cd demka
+npm run install:all
+Copy-Item backend\.env.example backend\.env
+npm start</pre>
+      </div>
+      <p>Сайт: <strong>http://127.0.0.1:3000</strong> · БД: postgres / <strong>12345</strong> · админ: Admin26 / Demo20</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <h2>Если wget не работает — PowerShell</h2>
+      <p>Тот же результат без wget:</p>
+      <div class="cmd">
+        <div class="cmd-head">Invoke-WebRequest<button class="copy-btn" type="button">Копировать</button></div>
+        <pre>Invoke-WebRequest -Uri "http://127.0.0.1:8080/downloads/variant-1.zip" -OutFile "konferencii-v1.zip"</pre>
+      </div>
+      <p>Замени номер варианта в ссылке и в имени файла.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">?</div>
+      <h2>Частые ошибки</h2>
+      <table>
+        <thead><tr><th>Ошибка</th><th>Что делать</th></tr></thead>
+        <tbody>
+          <tr><td><code>Failed to connect</code></td><td>Не запущен портал — выполни <code>npm start</code> в exam-main</td></tr>
+          <tr><td><code>404 Not Found</code></td><td>Нет zip — в exam-main запусти <code>.\scripts\build-downloads.ps1</code></td></tr>
+          <tr><td><code>wget is not recognized</code></td><td>Установи wget (шаг 2) или используй Invoke-WebRequest (шаг 6)</td></tr>
+          <tr><td>Файл 0 KB</td><td>Портал остановился — снова <code>npm start</code> в exam-main</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const pre = btn.closest('.cmd')?.querySelector('pre');
+        const text = pre?.textContent.trim() || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.classList.add('ok');
+          btn.textContent = 'Скопировано';
+          setTimeout(() => { btn.classList.remove('ok'); btn.textContent = 'Копировать'; }, 1500);
+        } catch { btn.textContent = 'Ошибка'; }
+      });
+    });
+  </script>
+</body>
+</html>
